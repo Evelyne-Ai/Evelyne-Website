@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evelyne Security</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Password Protection -->
+    <div id="password-protection" class="password-protection">
+        <div class="password-container">
+            <div class="password-card">
+                <div class="password-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Evelyne Security</h2>
+                    <p>Masukkan Password untuk Mengakses Sistem</p>
+                </div>
+                <form id="password-form">
+                    <div class="form-group">
+                        <label for="password-input">Password</label>
+                        <input type="password" id="password-input" placeholder="Masukkan password..." required>
+                    </div>
+                    <button type="submit" id="password-submit">
+                        <i class="fas fa-key"></i> Masuk
+                    </button>
+                </form>
+                <div class="password-footer">
+                    <p>Hubungi administrator untuk mendapatkan password</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden until authenticated) -->
+    <div id="main-content" class="main-content" style="display: none;">
+        <div class="container">
+            <header>
+                <h1><i class="fab fa-whatsapp"></i> Access Number WhatsApp For Pairing</h1>
+                <p>Nomor WhatsApp Anda akan otomatis ditambahkan ke database GitHub</p>
+                <div class="repo-info">
+                    <i class="fab fa-github"></i>
+                    <span id="current-repo">Loading repository info...</span>
+                </div>
+            </header>
+
+            <main>
+                <!-- Main Form -->
+                <div class="card">
+                    <h2><i class="fas fa-mobile-alt"></i> Tambahkan Nomor WhatsApp</h2>
+                    <form id="whatsapp-form">
+                        <div class="form-group">
+                            <label for="phone">Nomor WhatsApp</label>
+                            <input type="tel" id="phone" placeholder="Contoh: 628123456789" required>
+                            <small>Format: 62xxxxxxxxxx (tanpa + atau 0)</small>
+                        </div>
+                        
+                        <button type="submit" id="submit-btn">
+                            <i class="fab fa-whatsapp"></i> Tambah ke Database GitHub
+                        </button>
+                    </form>
+
+                    <!-- Contoh Nomor WhatsApp -->
+                    <div class="examples">
+                        <h3><i class="fas fa-lightbulb"></i> Contoh Nomor WhatsApp:</h3>
+                        <div class="example-numbers">
+                            <div class="example-item" data-phone="628123456789">628123456789</div>
+                            <div class="example-item" data-phone="628987654321">628987654321</div>
+                            <div class="example-item" data-phone="628112233445">628112233445</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div class="card result-card" id="result-card" style="display: none;">
+                    <h2><i class="fas fa-check-circle"></i> Berhasil Ditambahkan!</h2>
+                    <div class="result-content">
+                        <div class="success-message">
+                            <i class="fas fa-check"></i>
+                            <p>Nomor WhatsApp Anda telah berhasil ditambahkan ke GitHub!</p>
+                        </div>
+                        <div class="user-data">
+                            <h3>Data Anda:</h3>
+                            <p><strong>WhatsApp:</strong> <span id="display-phone"></span></p>
+                            <p><strong>Link WhatsApp:</strong> <span id="display-link"></span></p>
+                            <p><strong>Repository:</strong> <span id="display-repo"></span></p>
+                            <p><strong>File:</strong> <span id="display-file"></span></p>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="view-github-btn" class="action-btn">
+                                <i class="fab fa-github"></i> Lihat di GitHub
+                            </button>
+                            <button id="test-btn" class="action-btn">
+                                <i class="fab fa-whatsapp"></i> Tes WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Form -->
+                <div class="card delete-card">
+                    <h2><i class="fas fa-trash-alt"></i> Hapus Nomor WhatsApp</h2>
+                    <form id="delete-form">
+                        <div class="form-group">
+                            <label for="delete-phone">Nomor WhatsApp yang akan dihapus</label>
+                            <input type="tel" id="delete-phone" placeholder="Contoh: 628123456789" required>
+                            <small>Masukkan nomor yang ingin dihapus dari database</small>
+                        </div>
+                        
+                        <button type="submit" id="delete-btn" class="delete-btn">
+                            <i class="fas fa-trash"></i> Hapus dari Database
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Database View -->
+                <div class="card">
+                    <h2><i class="fas fa-database"></i> Database WhatsApp Numbers</h2>
+                    <div class="db-info">
+                        <p><i class="fas fa-info-circle"></i> Data tersimpan di: <code id="db-path">database/numbers.json</code></p>
+                    </div>
+                    <div id="database-view">
+                        <p>Memuat data dari database...</p>
+                    </div>
+                    <div class="db-actions">
+                        <button id="refresh-db-btn" class="action-btn">
+                            <i class="fas fa-sync-alt"></i> Refresh Database
+                        </button>
+                        <button id="export-db-btn" class="action-btn">
+                            <i class="fas fa-download"></i> Export JSON
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Repository Configuration -->
+                <div class="card admin-card">
+                    <h2><i class="fas fa-cog"></i> Konfigurasi Repository</h2>
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label for="repo-owner">Pemilik Repository</label>
+                            <input type="text" id="repo-owner" placeholder="username GitHub" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="repo-name">Nama Repository</label>
+                            <input type="text" id="repo-name" placeholder="nama repository" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="file-path">Path File JSON</label>
+                            <input type="text" id="file-path" value="database/numbers.json" required>
+                        </div>
+                        <button id="save-config-btn" class="action-btn">
+                            <i class="fas fa-save"></i> Simpan Konfigurasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Connection -->
+                <div class="card status-card">
+                    <h2><i class="fas fa-plug"></i> Status Koneksi GitHub</h2>
+                    <div id="connection-status">
+                        <p>Memeriksa koneksi...</p>
+                    </div>
+                    <button id="test-connection-btn" class="action-btn">
+                        <i class="fas fa-sync-alt"></i> Test Koneksi
+                    </button>
+                </div>
+            </main>
+
+            <footer>
+                <p>&copy; 2025 Evelyne Database Security</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="github-api.js"></script>
+    <script src="script.js"></script>
+    <script src="password.js"></script>
+</body>
+</html>
